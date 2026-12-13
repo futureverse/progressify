@@ -1,4 +1,4 @@
-pandoc: '3.12'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -19,7 +19,7 @@ articles:
   progressify-81-Sim.DiffProc: progressify-81-Sim.DiffProc.html
   progressify-81-SimDesign: progressify-81-SimDesign.html
   progressify-81-tm: progressify-81-tm.html
-last_built: 2026-11-23T08:07Z
+last_built: 2026-12-13T22:59Z
 urls:
   reference: https://progressify.futureverse.org/reference
   article: https://progressify.futureverse.org/articles

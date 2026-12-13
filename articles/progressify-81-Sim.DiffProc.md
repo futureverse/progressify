@@ -68,7 +68,7 @@ This reports on progress for each of the `R` simulations, which is where
 most of the processing time is spent. Using the default progress
 handler, the progress reporting will appear as:
 
-```
+```plain
   |=====                    |  20%
 ```
 

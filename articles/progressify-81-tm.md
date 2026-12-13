@@ -52,7 +52,7 @@ using:
 Using the default progress handler, the progress reporting will appear
 as:
 
-```
+```plain
   |=====                    |  20%
 ```
 
