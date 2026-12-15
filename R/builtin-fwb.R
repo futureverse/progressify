@@ -28,7 +28,7 @@ progressify_fwb <- local({
     cache <- NULL
     function() {
       if (is.null(cache)) {
-        cache <<- (utils::packageVersion("fwb") < "1.0.0")
+        cache <<- (get_namespace_version("fwb") < "1.0.0")
       }
       cache
     }
