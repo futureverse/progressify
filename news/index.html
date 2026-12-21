@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">progressify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0-9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0-9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,8 +92,19 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="version-development-version">Version (development version)<a class="anchor" aria-label="anchor" href="#version-development-version"></a></h2>
-<ul><li>…</li>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<p>Synced transpiler bug fixes from <strong>futurize</strong>:</p>
+<ul><li><p>Progressifying a namespace-qualified call to an S3 generic function, e.g. <code>partykit::varimp(forest) |&gt; progressify()</code>, failed if the package was not attached via <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code>.</p></li>
+<li><p>Printing a progressified call wrapped in <code>{ ... }</code> or <code>( ... )</code>, or containing a <code>NULL</code> argument, produced an error.</p></li>
+<li><p>Progressifying an S3 or S4 generic call wrapped in <code>{ ... }</code>, <code><a href="https://rdrr.io/r/base/eval.html" class="external-link">local()</a></code>, or <code><a href="https://rdrr.io/r/base/with.html" class="external-link">with()</a></code>, where the first argument is defined inside that construct, failed to identify the method to dispatch to.</p></li>
+<li><p>Progressifying a nested transpiler call wrapped in <code>{ ... }</code>, <code>( ... )</code>, etc. failed with <code>call_pos == 1L are not all TRUE</code>.</p></li>
+<li><p>Progressifying a wrapped call with named arguments passed before the wrapped expression, e.g. <code>withCallingHandlers(warning = handler, lapply(xs, fcn)) |&gt; progressify()</code>, failed to unwrap the expression.</p></li>
+<li><p>If a package required for progressification was not available, the error message was misleading; now it names the missing package.</p></li>
+</ul></li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.0" id="version-050">Version 0.5.0<a class="anchor" aria-label="anchor" href="#version-050"></a></h2><p class="text-muted">CRAN release: 2026-11-23</p>
 <div class="section level3">
@@ -200,7 +211,7 @@
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9008.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1</p> and <a href="https://github.com/HenrikBengtsson/pkgdown.extras/">pkgdown.extras</a> 0.0.0.9009.</p>
 </div>
 
     </footer></div>
