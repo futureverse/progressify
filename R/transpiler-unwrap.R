@@ -35,15 +35,20 @@ descend_wrappers <- function(expr, envir = parent.frame(), unwrap, what = "unwra
       ## Which argument is the wrapped expression?
       index <- if (identical(fcn, base::`{`)) {
         length(expr)
-      } else if (identical(fcn, base::with)) {
-        ## with(data, expr) - the expression is the second argument (position 3)
-        3L
-      } else {
+      } else if (is.primitive(fcn)) {
         2L
+      } else {
+        fmls <- names(formals(fcn))
+        if (length(fmls) == 0L) {
+          NULL
+        } else {
+          arg_name <- if ("expr" %in% fmls) "expr" else fmls[[1L]]
+          dispatch_arg_index(fcn, call = expr, dispatch_arg_name = arg_name)
+        }
       }
 
-      ## Safety check, e.g. an empty { }
-      if (index < 2L || index > length(expr)) return(1L)
+      ## Safety check, e.g. an empty { } or missing wrapped expression
+      if (is.null(index) || index < 2L || index > length(expr)) return(1L)
 
       return(c(index, descend_wrappers(expr[[index]], envir = envir, unwrap = unwrap, what = what, debug = debug)))
     } ## if (identical(fcn, wrapper)
@@ -56,7 +61,7 @@ descend_wrappers <- function(expr, envir = parent.frame(), unwrap, what = "unwra
 
 #' @export
 print.transpiled_call <- function(x, ...) {
-  stopifnot(inherits(x, "call"))
+  stopifnot(is.call(x))
 
   ...x_org... <- x
 
@@ -65,7 +70,7 @@ print.transpiled_call <- function(x, ...) {
   ## print() method from scratch
   ...x... <- as.list(x)
   for (...kk... in seq_along(...x...)) {
-    ...x...[[...kk...]] <- local({
+    ...x...[...kk...] <- list(local({
       expr <- ...x...[[...kk...]]
       code <- c("substitute(", deparse(expr), ")")
       tryCatch({
@@ -74,7 +79,7 @@ print.transpiled_call <- function(x, ...) {
         ## Some deparsed expression cannot be parsed
         expr
       })
-    })
+    }))
   }
   x <- as.call(...x...)
   

@@ -1,6 +1,32 @@
 # Version (development version)
 
- * ...
+## Bug Fixes
+
+ * Synced transpiler bug fixes from **futurize**:
+
+   - Progressifying a namespace-qualified call to an S3 generic
+     function, e.g. `partykit::varimp(forest) |> progressify()`,
+     failed if the package was not attached via `library()`.
+
+   - Printing a progressified call wrapped in `{ ... }` or `( ... )`,
+     or containing a `NULL` argument, produced an error.
+
+   - Progressifying an S3 or S4 generic call wrapped in `{ ... }`,
+     `local()`, or `with()`, where the first argument is defined
+     inside that construct, failed to identify the method to dispatch
+     to.
+
+   - Progressifying a nested transpiler call wrapped in `{ ... }`,
+     `( ... )`, etc. failed with `call_pos == 1L are not all TRUE`.
+
+   - Progressifying a wrapped call with named arguments passed before
+     the wrapped expression, e.g.
+     `withCallingHandlers(warning = handler, lapply(xs, fcn)) |> progressify()`,
+     failed to unwrap the expression.
+
+   - If a package required for progressification was not available,
+     the error message was misleading; now it names the missing
+     package.
 
 
 # Version 0.5.0 [2026-11-23]
