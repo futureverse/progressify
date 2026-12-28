@@ -37,6 +37,10 @@
      error message on `Please install 'pkg' in order to progressify
      pkg::fcn()`.
 
+   - Progressifying a call to a function that is not specified by its
+     name, e.g. `f(1)(2) |> progressify()`, which is not supported, gave
+     an obscure error message on `length(call) == 3L is not TRUE`.
+
 
 # Version 0.5.0 [2026-11-23]
 
