@@ -126,7 +126,7 @@ Here are some examples:
 `forest`` ``<-`` ``partykit``::`[`cforest`](https://rdrr.io/pkg/partykit/man/cforest.html)`(``Survived`` ``~`` ``.``, data ``=`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``Titanic``)``, ntree ``=`` ``50L``)`` ``|>`` `[`progressify`](https://progressify.futureverse.org/reference/progressify.md)`(``)`\
 `vi`` ``<-`` ``partykit``::`[`varimp`](https://rdrr.io/pkg/partykit/man/varimp.html)`(``forest``)`` ``|>`` `[`progressify`](https://progressify.futureverse.org/reference/progressify.md)`(``)`\
 \
-`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://zeileis.codeberg.page/sandwich/reference/vcovBS.html)`(``fit``)`` ``|>`` `[`progressify`](https://progressify.futureverse.org/reference/progressify.md)`(``)`\
+`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://rdrr.io/pkg/sandwich/man/vcovBS.html)`(``fit``)`` ``|>`` `[`progressify`](https://progressify.futureverse.org/reference/progressify.md)`(``)`\
 \
 `res`` ``<-`` ``SimDesign``::`[`runSimulation`](http://philchalmers.github.io/SimDesign/reference/runSimulation.md)`(``design``, ``replications``, ``generate``, ``analyse``, ``summarise``)`` ``|>`` `[`progressify`](https://progressify.futureverse.org/reference/progressify.md)`(``)`\
 \

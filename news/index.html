@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">progressify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0-9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0-9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -102,6 +102,7 @@
 <li><p>Progressifying a nested transpiler call wrapped in <code>{ ... }</code>, <code>( ... )</code>, etc. failed with <code>call_pos == 1L are not all TRUE</code>.</p></li>
 <li><p>Progressifying a wrapped call with named arguments passed before the wrapped expression, e.g. <code>withCallingHandlers(warning = handler, lapply(xs, fcn)) |&gt; progressify()</code>, failed to unwrap the expression.</p></li>
 <li><p>If a package required for progressification was not available, the error message was misleading; now it names the missing package.</p></li>
+<li><p>Progressifying a function of a package that is not installed, e.g. <code>pkg::fcn(xs) |&gt; progressify()</code>, now gives an informative error message on <code>Please install 'pkg' in order to progressify pkg::fcn()</code>.</p></li>
 </ul></li>
 </ul></div>
 </div>
