@@ -28,6 +28,11 @@
      the error message was misleading; now it names the missing
      package.
 
+   - Progressifying a function of a package that is not installed,
+     e.g. `pkg::fcn(xs) |> progressify()`, now gives an informative
+     error message on `Please install 'pkg' in order to progressify
+     pkg::fcn()`.
+
 
 # Version 0.5.0 [2026-11-23]
 

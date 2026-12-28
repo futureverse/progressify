@@ -50,6 +50,15 @@ res <- tryCatch(progressify:::`%unknown%` |> progressify::progressify(), error =
 print(res)
 stopifnot(inherits(res, "error"))
 
+## Cannot progressify functions of a package that is not installed
+res <- tryCatch(progressify.nonexisting.pkg::foo(1:3) |> progressify::progressify(), error = identity)
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  grepl("Please install", conditionMessage(res), fixed = TRUE),
+  grepl("in order to progressify progressify.nonexisting.pkg::foo()", conditionMessage(res), fixed = TRUE)
+)
+
 ## Cannot progressify non-supported functions
 res <- tryCatch(progressify:::progressify_supported_packages() |> progressify::progressify(), error = identity)
 print(res)
