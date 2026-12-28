@@ -24,6 +24,12 @@ progressify_foreach <- local({
 
     foreach_call <- expr[[2]]
 
+    ## Drop any parentheses around the left-hand side,
+    ## e.g. (foreach(...)) %do% { ... }
+    while (is.call(foreach_call) && identical(foreach_call[[1]], as.symbol("("))) {
+      foreach_call <- foreach_call[[2]]
+    }
+
     ## Nested foreach() calls, e.g. foreach(...) %:% foreach(...) or
     ## foreach(...) %:% when(...), are not supported, because the total
     ## number of iterations cannot be inferred upfront

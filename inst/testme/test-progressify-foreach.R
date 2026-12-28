@@ -31,6 +31,14 @@ exprs <- list(
 
   `%do%` = quote(
     foreach(x = xs, .combine = list) %do% { FUN(x) }
+  ),
+
+  `(foreach()) %do%` = quote(
+    (foreach(x = xs, .combine = c)) %do% { FUN(x) }
+  ),
+
+  `((foreach())) %do%` = quote(
+    ((foreach::foreach(x = xs, .combine = c))) %do% { FUN(x) }
   )
 )
 
@@ -70,6 +78,21 @@ for (kk in seq_along(exprs)) {
 
 
 ## -------------------------------------------------------
+## Parentheses do not change how the call is progressified
+## -------------------------------------------------------
+stopifnot(
+  identical(
+    progressify((foreach(x = xs)) %do% FUN(x), eval = FALSE),
+    progressify(foreach(x = xs) %do% FUN(x), eval = FALSE)
+  ),
+  identical(
+    progressify((foreach(x = xs)) %dopar% FUN(x), eval = FALSE),
+    progressify(foreach(x = xs) %dopar% FUN(x), eval = FALSE)
+  )
+)
+
+
+## -------------------------------------------------------
 ## Nested foreach() via %:% is not supported
 ## -------------------------------------------------------
 exprs <- list(
@@ -79,6 +102,10 @@ exprs <- list(
 
   `%:% when()` = quote(
     foreach(x = xs) %:% when(x > 2) %do% { FUN(x) }
+  ),
+
+  `(%:%)` = quote(
+    (foreach(x = xs) %:% foreach(y = xs)) %do% { x * y }
   )
 )
 

@@ -32,6 +32,10 @@ exprs <- list(
 
   `%dofuture%` = quote(
     foreach(x = xs, .combine = list) %dofuture% { FUN(x) }
+  ),
+
+  `(foreach()) %dofuture%` = quote(
+    (foreach(x = xs, .combine = c)) %dofuture% { FUN(x) }
   )
 )
 
