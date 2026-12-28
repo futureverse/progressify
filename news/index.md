@@ -4,6 +4,12 @@
 
 ### Bug Fixes
 
+- Progressifying a
+  [`foreach()`](https://rdrr.io/pkg/foreach/man/foreach.html) call
+  wrapped in parentheses, e.g.
+  `(foreach(x = xs)) %do% fcn(x) |> progressify()`, failed with an error
+  on `length(iter_idxs) >= 1L is not TRUE`.
+
 - Synced transpiler bug fixes from **futurize**:
 
   - Progressifying a namespace-qualified call to an S3 generic function,
